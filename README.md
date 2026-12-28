@@ -31,6 +31,8 @@ Following the dependency order of the original contracts:
    token, and lets depositors withdraw
 9. **Vulnerability lab** — intentionally vulnerable variants with exploit
    tests (see below)
+10. **Sepolia deployment** — LinkToken clone and Vault deployed and
+    verified on Etherscan, deposit/withdraw checked on-chain
 
 30 tests pass: LinkToken unit tests, SafeMath unit and fuzz tests,
 Vault tests, and the vulnerability lab.
@@ -128,10 +130,19 @@ cast call <VAULT_ADDRESS> "deposits(address)(uint256)" <DEPOSITOR> \
   --rpc-url http://127.0.0.1:8545
 ```
 
+## Deployment (Sepolia)
+
+- LinkToken clone:
+  [`0x4c6111b1C030907fd94Cd0D8f2D4DBc7f0F550Cb`](https://sepolia.etherscan.io/address/0x4c6111b1c030907fd94cd0d8f2d4dbc7f0f550cb)
+  (verified)
+- Receiver Vault:
+  [`0x92a06e1944c7eDeCc7355Ab4aEcB5AdB07525dB7`](https://sepolia.etherscan.io/address/0x92a06e1944c7edecc7355ab4aecb5adb07525db7)
+  (verified)
+
 ## Roadmap
 
 - [x] Rebuild the token contracts stage by stage
 - [x] Unit tests and local Anvil deployment
 - [x] Receiver Vault (Solidity 0.8) with `onTokenTransfer` accounting
 - [x] Vulnerability lab: callback forgery, approve race, reentrant withdraw
-- [ ] Sepolia deployment and Etherscan verification
+- [x] Sepolia deployment and Etherscan verification
